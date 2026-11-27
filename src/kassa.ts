@@ -4,7 +4,8 @@
 // OBS: momssatserna och koderna är påhittade för övningen.
 
 import type { KassaRad, Order, Sokbar } from "./typer";
-import { STANDARD_MOMS, MOMS_PER_KATERGORI, RABATTKODER, MÄNGDRABATT } from "./konstanter";
+import { RABATTKODER, MÄNGDRABATT } from "./konstanter";
+import { beraknaMoms } from "./moms";
 
 let kvittoNummer = 0;
 
@@ -24,10 +25,11 @@ export function beraknaOrder(orderRad: KassaRad[], rabattKod: string): Order {
       radSumma -= radSumma * MÄNGDRABATT.procent;
     }
     delsumma += radSumma;
+    totalMoms += beraknaMoms(radSumma, currentOrderRad.kategori);
     // Behandla kategori som nyckelvärde för typen av objektet MOMS_PER_KATEGORI
     // Okänd kategori använder STANDARD_MOMS genom nullish coalescing (??)
-    const momsSats = MOMS_PER_KATERGORI[currentOrderRad.kategori as keyof typeof MOMS_PER_KATERGORI] ?? STANDARD_MOMS;
-    totalMoms += radSumma * momsSats / (momsSats + 1);
+    /* const momsSats = MOMS_PER_KATERGORI[currentOrderRad.kategori as keyof typeof MOMS_PER_KATERGORI] ?? STANDARD_MOMS;
+    totalMoms += radSumma * momsSats / (momsSats + 1); */
     /* if (currentOrderRad.kategori === "present") {
       totalMoms += radSumma * MOMS_PER_KATERGORI[currentOrderRad.kategori] / 1.25;
     } else {
