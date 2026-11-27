@@ -21,7 +21,14 @@ Vilka moduler vill jag ha, och vad ansvarar varje för? (Plan FÖRE du kodar.)
 
 | Modul | Ansvar |
 |---|---|
-| | |
+|konstanter.js|Siffror och tabeller|
+|avrunda.js|Avrundning och formatering|
+|moms.js|Moms|
+|rabatt.js|Rabatt|
+|order.js|Beräkna en order|
+|kvitto.js|Kvitto|
+|sok.js|Sök och filtrera|
+|kassa.js|Publikt gränssnitt (fasad)|
 
 ## 3. Det jag valde bort
 Vilka förbättringar övervägde jag men valde bort, och varför?
