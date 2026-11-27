@@ -4,8 +4,8 @@
 // OBS: momssatserna och koderna är påhittade för övningen.
 
 import type { KassaRad, Order, Sokbar } from "./typer";
-import { RABATTKODER, MÄNGDRABATT } from "./konstanter";
 import { beraknaMoms } from "./moms";
+import { beraknaMangdrabatt, beraknaRabatt } from "./rabatt";
 
 let kvittoNummer = 0;
 
@@ -16,14 +16,16 @@ export function nollstallKvittonummer(): void {
 export function beraknaOrder(orderRad: KassaRad[], rabattKod: string): Order {
   let delsumma = 0;
   let totalMoms = 0;
-  let rabattBelopp = 0;
+  // let rabattBelopp = 0;
   let orderRader: { namn: string; summa: number }[] = [];
   for (let i = 0; i < orderRad.length; i++) {
     let currentOrderRad = orderRad[i];
     let radSumma = currentOrderRad.pris * currentOrderRad.antal;
-    if (currentOrderRad.antal >= MÄNGDRABATT.minAntal) {
+    // Dra bort mängdrabatt
+    radSumma -= beraknaMangdrabatt(radSumma, currentOrderRad.antal);
+    /* if (currentOrderRad.antal >= MÄNGDRABATT.minAntal) {
       radSumma -= radSumma * MÄNGDRABATT.procent;
-    }
+    } */
     delsumma += radSumma;
     totalMoms += beraknaMoms(radSumma, currentOrderRad.kategori);
     // Behandla kategori som nyckelvärde för typen av objektet MOMS_PER_KATEGORI
@@ -49,7 +51,8 @@ export function beraknaOrder(orderRad: KassaRad[], rabattKod: string): Order {
     } */
     orderRader.push({ namn: currentOrderRad.namn, summa: Math.round(radSumma * 100) / 100 });
   }
-  if (rabattKod === "STUDENT") {
+  const rabattBelopp = beraknaRabatt(delsumma, rabattKod);
+  /* if (rabattKod === "STUDENT") {
     rabattBelopp = delsumma * RABATTKODER[rabattKod].procent;
   } else if (rabattKod === "VÄNNER") {
     if (delsumma >= RABATTKODER[rabattKod].minBelopp) {
@@ -59,7 +62,7 @@ export function beraknaOrder(orderRad: KassaRad[], rabattKod: string): Order {
     }
   } else {
     rabattBelopp = 0;
-  }
+  } */
   let ratt = totalMoms - totalMoms * (rabattBelopp / delsumma);
   if (delsumma === 0) {
     ratt = 0;
