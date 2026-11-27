@@ -92,13 +92,13 @@ export function sokRatter<T extends Sokbar>(m: T[], q: string, f?: string | null
   const qq = q.trim().toLowerCase();
   for (let i = 0; i < m.length; i++) {
     let ok = true;
-    if (qq != "") {
+    if (qq !== "") {
       if (m[i].namn.toLowerCase().indexOf(qq) === -1) {
         ok = false;
       }
     }
-    if (f != undefined && f != "alla") {
-      if (m[i].kategori != f) {
+    if (f != null && f !== "alla") {
+      if (m[i].kategori !== f) {
         ok = false;
       }
     }
