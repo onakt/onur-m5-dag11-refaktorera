@@ -5,73 +5,73 @@
 
 import type { KassaRad, Order, Sokbar } from "./typer";
 
-let nr = 0;
+let kvittoNummer = 0;
 
 export function nollstallKvittonummer(): void {
-  nr = 0;
+  kvittoNummer = 0;
 }
 
 export function beraknaOrder(orderRad: KassaRad[], rabattKod: string): Order {
-  let d = 0;
-  let m = 0;
-  let rab = 0;
-  let rader2: { namn: string; summa: number }[] = [];
+  let delsumma = 0;
+  let totalMoms = 0;
+  let rabattBelopp = 0;
+  let orderRader: { namn: string; summa: number }[] = [];
   for (let i = 0; i < orderRad.length; i++) {
     let currentOrderRad = orderRad[i];
-    let s = currentOrderRad.pris * currentOrderRad.antal;
+    let radSumma = currentOrderRad.pris * currentOrderRad.antal;
     if (currentOrderRad.antal >= 10) {
-      s = s - s * 0.05;
+      radSumma -= radSumma * 0.05;
     }
-    d = d + s;
+    delsumma += radSumma;
     if (currentOrderRad.kategori === "present") {
-      m = m + s * 0.25 / 1.25;
+      totalMoms += radSumma * 0.25 / 1.25;
     } else {
       if (currentOrderRad.kategori === "bakverk") {
-        m = m + s * 0.12 / 1.12;
+        totalMoms += radSumma * 0.12 / 1.12;
       } else {
         if (currentOrderRad.kategori === "lunch") {
-          m = m + s * 0.12 / 1.12;
+          totalMoms += radSumma * 0.12 / 1.12;
         } else {
           if (currentOrderRad.kategori === "dryck") {
-            m = m + s * 0.12 / 1.12;
+            totalMoms += radSumma * 0.12 / 1.12;
           } else {
-            m = m + s * 0.25 / 1.25;
+            totalMoms += radSumma * 0.25 / 1.25;
           }
         }
       }
     }
-    rader2.push({ namn: currentOrderRad.namn, summa: Math.round(s * 100) / 100 });
+    orderRader.push({ namn: currentOrderRad.namn, summa: Math.round(radSumma * 100) / 100 });
   }
   if (rabattKod === "STUDENT") {
-    rab = d * 0.1;
+    rabattBelopp = delsumma * 0.1;
   } else if (rabattKod === "VÄNNER") {
-    if (d >= 100) {
-      rab = d * 0.15;
+    if (delsumma >= 100) {
+      rabattBelopp = delsumma * 0.15;
     } else {
-      rab = 0;
+      rabattBelopp = 0;
     }
   } else {
-    rab = 0;
+    rabattBelopp = 0;
   }
-  let ratt = m - m * (rab / d);
-  if (d === 0) {
+  let ratt = totalMoms - totalMoms * (rabattBelopp / delsumma);
+  if (delsumma === 0) {
     ratt = 0;
   }
-  const t = d - rab;
+  const t = delsumma - rabattBelopp;
   return {
-    delsumma: Math.round(d * 100) / 100,
-    rabatt: Math.round(rab * 100) / 100,
+    delsumma: Math.round(delsumma * 100) / 100,
+    rabatt: Math.round(rabattBelopp * 100) / 100,
     moms: Math.round(ratt * 100) / 100,
     total: Math.round(t * 100) / 100,
-    rader: rader2,
+    rader: orderRader,
   };
 }
 
 export function skapaKvitto(r: KassaRad[], k: string): string {
-  nr = nr + 1;
+  kvittoNummer = kvittoNummer + 1;
   const o = beraknaOrder(r, k);
   let s = "KAFÉ KARDEMUMMA\n";
-  s = s + "Kvitto nr " + (nr < 10 ? "00" + nr : nr < 100 ? "0" + nr : nr) + "\n";
+  s = s + "Kvitto nr " + (kvittoNummer < 10 ? "00" + kvittoNummer : kvittoNummer < 100 ? "0" + kvittoNummer : kvittoNummer) + "\n";
   s = s + "----------------\n";
   for (let i = 0; i < o.rader.length; i++) {
     const a = o.rader[i].summa.toFixed(2).replace(".", ",");
