@@ -5,7 +5,16 @@ Skriv minst åtta. En kodlukt är något som gör koden svår att läsa, ändra 
 
 | Var (rad) | Lukt | Varför det är ett problem |
 |---|---|---|
-| | | |
+|8|Global state|Variabeln kan ändras från flera funktioner och gör koden beroende av tidigare anrop|
+|14-21|Dåliga namn|Variabelnamnen är otydliga och man förstår inte riktigt vad de innehåller eller representerar|
+|15-21|Gammal `var`|`var` har funktionsscope, vilket kan leda till oväntade beteenden. `let` och `const` är bättre och modernt|
+|23|Magiska tal|Värdena saknar förklarande namn och gör det svårare att förstå vad beräkningarna innebär|
+|27, 30, 33, 36, 38|Magiska tal|Momssatserna anges direkt i beräkningarna i stället för att definieras som namngivna konstanter|
+|27, 30, 33, 36, 38|Duplicering av momssatsen|Samma momssats upprepas på flera ställen. Svårt att underhålla vid ändringar|
+|26-42|Djup nästling|Svårt att läsa och följa med logiken med många nästlade `if/else`-satser|
+|14|Lång funktion|Funktionen ansvarar för flera saker, vilket gör den svårare att förstå och testa|
+|26, 29, 32, 35, 45, 47|`==` istället för `===`|`==`tillåter automatisk typkonvertering vid jämförelser, vilket kan leda till oväntade resultat. `===` jämför både värde och datatyp|
+
 
 ## 2. Min plan för moduler
 Vilka moduler vill jag ha, och vad ansvarar varje för? (Plan FÖRE du kodar.)
