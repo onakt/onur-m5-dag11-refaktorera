@@ -4,6 +4,7 @@
 // OBS: momssatserna och koderna är påhittade för övningen.
 
 import type { KassaRad, Order, Sokbar } from "./typer";
+import { STANDARD_MOMS, MOMS_PER_KATERGORI, RABATTKODER, MÄNGDRABATT } from "./konstanter";
 
 let kvittoNummer = 0;
 
@@ -19,34 +20,38 @@ export function beraknaOrder(orderRad: KassaRad[], rabattKod: string): Order {
   for (let i = 0; i < orderRad.length; i++) {
     let currentOrderRad = orderRad[i];
     let radSumma = currentOrderRad.pris * currentOrderRad.antal;
-    if (currentOrderRad.antal >= 10) {
-      radSumma -= radSumma * 0.05;
+    if (currentOrderRad.antal >= MÄNGDRABATT.minAntal) {
+      radSumma -= radSumma * MÄNGDRABATT.procent;
     }
     delsumma += radSumma;
-    if (currentOrderRad.kategori === "present") {
-      totalMoms += radSumma * 0.25 / 1.25;
+    // Behandla kategori som nyckelvärde för typen av objektet MOMS_PER_KATEGORI
+    // Okänd kategori använder STANDARD_MOMS genom nullish coalescing (??)
+    const momsSats = MOMS_PER_KATERGORI[currentOrderRad.kategori as keyof typeof MOMS_PER_KATERGORI] ?? STANDARD_MOMS;
+    totalMoms += radSumma * momsSats / (momsSats + 1);
+    /* if (currentOrderRad.kategori === "present") {
+      totalMoms += radSumma * MOMS_PER_KATERGORI[currentOrderRad.kategori] / 1.25;
     } else {
       if (currentOrderRad.kategori === "bakverk") {
-        totalMoms += radSumma * 0.12 / 1.12;
+        totalMoms += radSumma * MOMS_PER_KATERGORI[currentOrderRad.kategori] / 1.12;
       } else {
         if (currentOrderRad.kategori === "lunch") {
-          totalMoms += radSumma * 0.12 / 1.12;
+          totalMoms += radSumma * MOMS_PER_KATERGORI[currentOrderRad.kategori] / 1.12;
         } else {
           if (currentOrderRad.kategori === "dryck") {
-            totalMoms += radSumma * 0.12 / 1.12;
+            totalMoms += radSumma * MOMS_PER_KATERGORI[currentOrderRad.kategori] / 1.12;
           } else {
-            totalMoms += radSumma * 0.25 / 1.25;
+            totalMoms += radSumma * STANDARD_MOMS / 1.25;
           }
         }
       }
-    }
+    } */
     orderRader.push({ namn: currentOrderRad.namn, summa: Math.round(radSumma * 100) / 100 });
   }
   if (rabattKod === "STUDENT") {
-    rabattBelopp = delsumma * 0.1;
+    rabattBelopp = delsumma * RABATTKODER[rabattKod].procent;
   } else if (rabattKod === "VÄNNER") {
-    if (delsumma >= 100) {
-      rabattBelopp = delsumma * 0.15;
+    if (delsumma >= RABATTKODER[rabattKod].minBelopp) {
+      rabattBelopp = delsumma * RABATTKODER[rabattKod].procent;
     } else {
       rabattBelopp = 0;
     }
