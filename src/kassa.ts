@@ -3,83 +3,18 @@
 // De anropar bara de tre exporterade funktionerna nedan, så allt inuti får du bygga om.
 // OBS: momssatserna och koderna är påhittade för övningen.
 
-import type { KassaRad, Order, Sokbar } from "./typer";
-import { beraknaMoms } from "./moms";
-import { beraknaMangdrabatt, beraknaRabatt } from "./rabatt";
-
+import type { KassaRad, Sokbar } from "./typer";
+import { beraknaOrder } from "./order";
+export {beraknaOrder} from "./order";
 let kvittoNummer = 0;
 
 export function nollstallKvittonummer(): void {
   kvittoNummer = 0;
 }
 
-export function beraknaOrder(orderRad: KassaRad[], rabattKod: string): Order {
-  let delsumma = 0;
-  let totalMoms = 0;
-  // let rabattBelopp = 0;
-  let orderRader: { namn: string; summa: number }[] = [];
-  for (let i = 0; i < orderRad.length; i++) {
-    let currentOrderRad = orderRad[i];
-    let radSumma = currentOrderRad.pris * currentOrderRad.antal;
-    // Dra bort mängdrabatt
-    radSumma -= beraknaMangdrabatt(radSumma, currentOrderRad.antal);
-    /* if (currentOrderRad.antal >= MÄNGDRABATT.minAntal) {
-      radSumma -= radSumma * MÄNGDRABATT.procent;
-    } */
-    delsumma += radSumma;
-    totalMoms += beraknaMoms(radSumma, currentOrderRad.kategori);
-    // Behandla kategori som nyckelvärde för typen av objektet MOMS_PER_KATEGORI
-    // Okänd kategori använder STANDARD_MOMS genom nullish coalescing (??)
-    /* const momsSats = MOMS_PER_KATERGORI[currentOrderRad.kategori as keyof typeof MOMS_PER_KATERGORI] ?? STANDARD_MOMS;
-    totalMoms += radSumma * momsSats / (momsSats + 1); */
-    /* if (currentOrderRad.kategori === "present") {
-      totalMoms += radSumma * MOMS_PER_KATERGORI[currentOrderRad.kategori] / 1.25;
-    } else {
-      if (currentOrderRad.kategori === "bakverk") {
-        totalMoms += radSumma * MOMS_PER_KATERGORI[currentOrderRad.kategori] / 1.12;
-      } else {
-        if (currentOrderRad.kategori === "lunch") {
-          totalMoms += radSumma * MOMS_PER_KATERGORI[currentOrderRad.kategori] / 1.12;
-        } else {
-          if (currentOrderRad.kategori === "dryck") {
-            totalMoms += radSumma * MOMS_PER_KATERGORI[currentOrderRad.kategori] / 1.12;
-          } else {
-            totalMoms += radSumma * STANDARD_MOMS / 1.25;
-          }
-        }
-      }
-    } */
-    orderRader.push({ namn: currentOrderRad.namn, summa: Math.round(radSumma * 100) / 100 });
-  }
-  const rabattBelopp = beraknaRabatt(delsumma, rabattKod);
-  /* if (rabattKod === "STUDENT") {
-    rabattBelopp = delsumma * RABATTKODER[rabattKod].procent;
-  } else if (rabattKod === "VÄNNER") {
-    if (delsumma >= RABATTKODER[rabattKod].minBelopp) {
-      rabattBelopp = delsumma * RABATTKODER[rabattKod].procent;
-    } else {
-      rabattBelopp = 0;
-    }
-  } else {
-    rabattBelopp = 0;
-  } */
-  let ratt = totalMoms - totalMoms * (rabattBelopp / delsumma);
-  if (delsumma === 0) {
-    ratt = 0;
-  }
-  const t = delsumma - rabattBelopp;
-  return {
-    delsumma: Math.round(delsumma * 100) / 100,
-    rabatt: Math.round(rabattBelopp * 100) / 100,
-    moms: Math.round(ratt * 100) / 100,
-    total: Math.round(t * 100) / 100,
-    rader: orderRader,
-  };
-}
-
-export function skapaKvitto(r: KassaRad[], k: string): string {
+export function skapaKvitto(orderRad: KassaRad[], rabattKod: string): string {
   kvittoNummer = kvittoNummer + 1;
-  const o = beraknaOrder(r, k);
+  const o = beraknaOrder(orderRad, rabattKod);
   let s = "KAFÉ KARDEMUMMA\n";
   s = s + "Kvitto nr " + (kvittoNummer < 10 ? "00" + kvittoNummer : kvittoNummer < 100 ? "0" + kvittoNummer : kvittoNummer) + "\n";
   s = s + "----------------\n";
