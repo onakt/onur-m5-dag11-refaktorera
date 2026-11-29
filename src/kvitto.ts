@@ -11,19 +11,22 @@ export function nollstallKvittonummer(): void {
 export function skapaKvitto(orderRad: KassaRad[], rabattKod: string): string {
   kvittoNummer = kvittoNummer + 1;
   const order = beraknaOrder(orderRad, rabattKod);
-  let s = "KAFÉ KARDEMUMMA\n";
-  s = s + "Kvitto nr " + (kvittoNummer < 10 ? "00" + kvittoNummer : kvittoNummer < 100 ? "0" + kvittoNummer : kvittoNummer) + "\n";
-  s = s + "----------------\n";
+  // Lättare att läsa än den långa ternary-operatorn
+  const formateratKvittoNummer = String(kvittoNummer).padStart(3, "0");
+  
+  let kvittoText = "KAFÉ KARDEMUMMA\n";
+  kvittoText +=  `Kvitto nr ${formateratKvittoNummer}\n`;
+  kvittoText += `----------------\n`;
   for (let i = 0; i < order.rader.length; i++) {
-    const a = formateraBelopp(order.rader[i].summa);
-    s = s + order.rader[i].namn + ": " + a + " kr\n";
+    const belopp = formateraBelopp(order.rader[i].summa);
+    kvittoText += `${order.rader[i].namn}: ${belopp} kr\n`;
   }
-  s = s + "----------------\n";
-  s = s + "Delsumma: " + formateraBelopp(order.delsumma) + " kr\n";
+  kvittoText += `----------------\n`;
+  kvittoText += `Delsumma: ${formateraBelopp(order.delsumma)} kr\n`;
   if (order.rabatt > 0) {
-    s = s + "Rabatt: -" + formateraBelopp(order.rabatt) + " kr\n";
+    kvittoText += `Rabatt: -${formateraBelopp(order.rabatt)} kr\n`;
   }
-  s = s + "Varav moms: " + formateraBelopp(order.moms) + " kr\n";
-  s = s + "Att betala: " + formateraBelopp(order.total) + " kr";
-  return s;
+  kvittoText += `Varav moms: ${formateraBelopp(order.moms)} kr\n`;
+  kvittoText += `Att betala: ${formateraBelopp(order.total)} kr`;
+  return kvittoText;
 }
