@@ -1,5 +1,6 @@
 import { beraknaMangdrabatt, beraknaRabatt } from "./rabatt";
 import { beraknaMoms } from "./moms";
+import { avrundaBelopp } from "./avrunda";
 import type { KassaRad, Order } from "./typer";
 
 export function beraknaOrder(orderRad: KassaRad[], rabattKod: string): Order {
@@ -25,10 +26,10 @@ export function beraknaOrder(orderRad: KassaRad[], rabattKod: string): Order {
     }
     const totalEfterRabatt = delsumma - rabattBelopp;
     return {
-        delsumma: Math.round(delsumma * 100) / 100,
-        rabatt: Math.round(rabattBelopp * 100) / 100,
-        moms: Math.round(ratt * 100) / 100,
-        total: Math.round(totalEfterRabatt * 100) / 100,
+        delsumma: avrundaBelopp(delsumma),
+        rabatt: avrundaBelopp(rabattBelopp),
+        moms: avrundaBelopp(ratt),
+        total: avrundaBelopp(totalEfterRabatt),
         rader: orderRader,
     };
 }
