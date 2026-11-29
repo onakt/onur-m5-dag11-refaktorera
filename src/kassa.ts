@@ -3,34 +3,9 @@
 // De anropar bara de tre exporterade funktionerna nedan, så allt inuti får du bygga om.
 // OBS: momssatserna och koderna är påhittade för övningen.
 
-import type { KassaRad, Sokbar } from "./typer";
-import { beraknaOrder } from "./order";
-export {beraknaOrder} from "./order";
-let kvittoNummer = 0;
-
-export function nollstallKvittonummer(): void {
-  kvittoNummer = 0;
-}
-
-export function skapaKvitto(orderRad: KassaRad[], rabattKod: string): string {
-  kvittoNummer = kvittoNummer + 1;
-  const o = beraknaOrder(orderRad, rabattKod);
-  let s = "KAFÉ KARDEMUMMA\n";
-  s = s + "Kvitto nr " + (kvittoNummer < 10 ? "00" + kvittoNummer : kvittoNummer < 100 ? "0" + kvittoNummer : kvittoNummer) + "\n";
-  s = s + "----------------\n";
-  for (let i = 0; i < o.rader.length; i++) {
-    const a = o.rader[i].summa.toFixed(2).replace(".", ",");
-    s = s + o.rader[i].namn + ": " + a + " kr\n";
-  }
-  s = s + "----------------\n";
-  s = s + "Delsumma: " + o.delsumma.toFixed(2).replace(".", ",") + " kr\n";
-  if (o.rabatt > 0) {
-    s = s + "Rabatt: -" + o.rabatt.toFixed(2).replace(".", ",") + " kr\n";
-  }
-  s = s + "Varav moms: " + o.moms.toFixed(2).replace(".", ",") + " kr\n";
-  s = s + "Att betala: " + o.total.toFixed(2).replace(".", ",") + " kr";
-  return s;
-}
+import type { Sokbar } from "./typer";
+export { skapaKvitto, nollstallKvittonummer } from "./kvitto";
+export { beraknaOrder } from "./order";
 
 export function sokRatter<T extends Sokbar>(m: T[], q: string, f?: string | null): T[] {
   const res: T[] = [];
