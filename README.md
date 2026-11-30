@@ -65,13 +65,13 @@ Kvittonumret är global state. Hur skulle du göra `skapaKvitto` ren genom att s
 
 ## Kontrollista: så vet du att du är klar
 
-- [ ] Alla tester i `src/tests.ts` är gröna, och `src/tests.ts` är oförändrad (`git diff src/tests.ts` är tom).
-- [ ] `src/kassa.ts` har kvar samma tre publika funktioner och är nu en kort fasad.
-- [ ] Du har minst fyra nya moduler.
-- [ ] Inga `var`, inga `==` och inga magiska tal är kvar i logiken.
-- [ ] `docs/refaktorering.md` är ifylld: minst åtta kodlukter, plan, steg och mätning.
-- [ ] Du har minst ett test per ny modul i `src/tests-moduler.ts`.
-- [ ] Du har gjort minst åtta commits, och testerna var gröna vid varje.
+- [X] Alla tester i `src/tests.ts` är gröna, och `src/tests.ts` är oförändrad (`git diff src/tests.ts` är tom).
+- [X] `src/kassa.ts` har kvar samma tre publika funktioner och är nu en kort fasad.
+- [X] Du har minst fyra nya moduler.
+- [X] Inga `var`, inga `==` och inga magiska tal är kvar i logiken.
+- [X] `docs/refaktorering.md` är ifylld: minst åtta kodlukter, plan, steg och mätning.
+- [X] Du har minst ett test per ny modul i `src/tests-moduler.ts`.
+- [X] Du har gjort minst åtta commits, och testerna var gröna vid varje.
 
 ## Tips om du fastnar
 
