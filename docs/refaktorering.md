@@ -31,22 +31,31 @@ Vilka moduler vill jag ha, och vad ansvarar varje för? (Plan FÖRE du kodar.)
 |kassa.js|Publikt gränssnitt (fasad)|
 
 ## 3. Det jag valde bort
-Vilka förbättringar övervägde jag men valde bort, och varför?
-
+Vilka förbättringar övervägde jag men valde bort, och varför?  
+**Kommentar**: Tror inte att jag valde bort något... fyllde inte ens i denna förrän efter Steg 6 i README.md eftersom detta avsnitt och avsnitt 4 inte nämns.
 
 ## 4. Stegen jag tog
 Ett steg per rad. Efter varje steg: testerna gröna? commit-meddelande?
 
 | Steg | Testerna gröna? | Commit |
 |---|---|---|
-| | | |
+|Städade koden genom att byta ut otydliga variabelnamn och == mot !== där det var lämpligt.|Ja|Städa utan att flytta: ändrat != till !==|
+|Bytte fler otydliga variabelnamn till mer beskrivande namn.|Ja|Steg 4: Städa först, flytta sen|
+|Samlade magiska tal som konstanter i konstanter.ts och importerade dem i kassa.ts.|Ja|Steg 5: skapa konstanter i konstanter.ts|
+|Bröt ut momsberäkningen till en egen modul moms.ts.|Ja|Steg 6: bryt ut momsberäkning från kassa.ts|
+|Bröt ut beräkningen av rabatt och mängdrabatt till rabatt.ts.|Ja|Steg 6: Bryt ut beräkningen av rabatten|
+|Flyttade beraknaOrder() till en egen modul order.ts.|Ja|Steg 6: flytta ut beraknaOrder() till order.ts|
+|Flyttade skapaKvitto() och nollstallKvittonummer() till kvitto.ts.|Ja|Steg 6: Bryt ut skapaKvitto()|
+|Lät order.ts och kvitto.ts använda gemensamma funktioner från avrunda.ts.|Ja|Steg 6: order.ts och kvitto.ts använder nu avrunda.ts|
+|Snyggade till strängarna i skapaKvitto() i kvitto.ts.|Ja|Steg 6: snyggat till strängarna i skapaKvitto()|
+|Flyttade sokRatter() till en egen modul sok.ts och förbättrade variabelnamnen.|Ja|Steg 6: flyttat ut sista funktionen sokRatter|
 
 ## 5. Före och efter
-- Längsta funktionen före (rader):
-- Längsta funktionen efter (rader):
-- Antal magiska tal före / efter:
-- Fick jag ändra något i testerna? (Svaret ska vara nej.)
+- Längsta funktionen före (rader): beraknaOrder() – 55 rader!
+- Längsta funktionen efter (rader): sokRatter() i sok.ts – 30 rader
+- Antal magiska tal före / efter: 10 / 0... hoppas jag
+- Fick jag ändra något i testerna? (Svaret ska vara nej.) Neeeej, absolut inte!!
 
 ## 6. Reflektion
 Vad var svårast? Vad blev bättre? Vad skulle jag göra annorlunda?
-
+Att välja ordningen på vad man skulle bryta ut. Det skulle kanske underlättat om jag ritade upplägget så jag kunde se tydligt vad som var beroende av vad. Då kunde jag enkelt valt något utan att behöva byta till en annan modul på grund av beroendet. Koden blev mycket bättre än innan! Inte bara kortare, men betydligt tydligare! Känns som att jag gjort en digital storstädning :D
